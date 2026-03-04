@@ -1,16 +1,222 @@
-# React + Vite
+# Fenrir Security – Frontend Design Challenge
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This project is a frontend implementation of a security scanning platform interface based on the design reference provided in the Fenrir Security technical assessment.
 
-Currently, two official plugins are available:
+The goal of this project was to recreate three product screens from a B2B SaaS security product and implement them as a fully interactive React application supporting both light and dark themes.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Tech Stack
 
-## React Compiler
+React (Vite)  
+Tailwind CSS  
+React Router  
+Local mock data (no backend)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Screens Implemented
 
-## Expanding the ESLint configuration
+### 1. Login / Sign-up
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+A split layout authentication screen.
+
+Left section:
+- Dark gradient background
+- Product branding
+- Tagline
+- Feature list highlighting product capabilities
+
+Right section:
+- Account creation form
+- First name
+- Last name
+- Email
+- Password
+- Terms and conditions checkbox
+- Social login buttons (Apple, Google, Meta)
+
+Submitting the form navigates to the dashboard screen.
+
+---
+
+### 2. Dashboard – Scan Overview
+
+The dashboard provides a high-level view of security scans across the organization.
+
+Features implemented:
+
+Sidebar Navigation
+- Dashboard
+- Projects
+- Scans
+- Schedule
+- Notifications
+- Settings
+- Support
+
+Severity Statistics
+- Critical
+- High
+- Medium
+- Low
+
+Scan Table displaying:
+- Scan Name
+- Scan Type
+- Status (Completed, Failed, Scheduled)
+- Progress bar
+- Vulnerability counts
+- Last scan time
+
+Toolbar functionality:
+- Real-time search across scan data
+- Status filter dropdown
+- Column visibility toggle
+- New Scan button with action feedback
+
+Clicking a scan row navigates to the active scan detail screen.
+
+---
+
+### 3. Active Scan Detail
+
+Detailed interface showing scan progress and results.
+
+Features implemented:
+
+Scan Progress
+- Circular progress indicator
+- Step tracker showing scan phases:
+  - Spidering
+  - Mapping
+  - Testing
+  - Validating
+  - Reporting
+
+Scan Metadata
+- Scan Type
+- Target
+- Start Time
+- Credentials
+- Files
+- Checklists
+
+Live Console
+- Terminal-style activity log
+- Timestamped entries
+- Keyword highlighting for paths and vulnerabilities
+
+Finding Log
+- Vulnerability cards
+- Severity badges (Critical, High, Medium)
+- Endpoint path
+- Timestamp
+- Short description
+
+Operational Status Bar
+- Sub-agents
+- Parallel executions
+- Operations performed
+- Severity counts
+
+Action buttons
+- Export Report
+- Stop Scan
+
+Scan detail loads dynamically based on the URL.
+
+Example routes:
+
+/scan/1  
+/scan/2  
+/scan/3
+
+Each route loads different mock scan data.
+
+---
+
+## Dark and Light Mode
+
+The application supports both light and dark themes.
+
+Theme switching is handled through a global React context.  
+The selected theme updates the root HTML class to enable Tailwind's dark mode across all components.
+
+All screens and components adapt automatically.
+
+---
+
+## Interactivity
+
+Interactive elements implemented:
+
+- Real-time search filtering
+- Status-based filtering
+- Column visibility toggling
+- Navigation between screens
+- Tab switching in the scan console
+- Toast feedback for user actions
+- Sidebar collapse behavior on mobile
+
+---
+
+## Responsiveness
+
+The interface adapts to different screen sizes.
+
+Desktop (1280px and above)
+- Full sidebar navigation
+- Multi-column dashboard layout
+
+Tablet
+- Responsive grid adjustments
+
+Mobile (375px)
+- Collapsible sidebar navigation
+- Vertical stacking of interface components
+- Scrollable tables and content areas
+
+---
+
+## Mock Data
+
+All screens use locally defined mock data.
+
+Location:
+
+src/data/mockData.js
+
+This file contains sample scan records, scan detail logs, and vulnerability findings used to simulate realistic platform data without connecting to a backend service.
+
+---
+
+## Running the Project
+
+Install dependencies:
+
+npm install
+
+Start the development server:
+
+npm run dev
+
+Open the application in the browser:
+
+http://localhost:5173
+
+---
+
+## Deployment
+
+The project can be deployed to hosting platforms such as Vercel or Netlify.
+
+Build command:
+
+npm run build
+
+Output directory:
+
+dist
+
+---
+
+## Notes
+
+This project focuses on frontend implementation, UI accuracy, and interactive behavior based on the design reference provided in the assessment. All data interactions are simulated using mock data.

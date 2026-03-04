@@ -5,3 +5,20 @@
 html {
   font-family: Inter, system-ui, sans-serif;
 }
+
+h1, h2, h3 {
+  letter-spacing: -0.02em;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.25s ease-out;
+}
+
+* {
+  transition: background-color 0.2s ease, color 0.2s ease;
+}

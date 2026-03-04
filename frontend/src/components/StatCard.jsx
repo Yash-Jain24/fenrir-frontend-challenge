@@ -7,7 +7,7 @@ function StatCard({ label, count, change, color }) {
   }
 
   return (
-    <div className="bg-white dark:bg-darkSurface p-5 rounded-lg border border-gray-200 dark:border-gray-700 flex flex-col gap-2">
+    <div className="bg-white dark:bg-darkSurface p-5 rounded-lg border border-gray-200 dark:border-gray-800 flex flex-col gap-2 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200">
       <span className={`text-sm font-medium ${colorMap[color]}`}>
         {label}
       </span>

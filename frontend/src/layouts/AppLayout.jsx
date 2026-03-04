@@ -1,8 +1,10 @@
+import { useState } from "react"
 import { Outlet, NavLink } from "react-router-dom"
 import { useTheme } from "../hooks/useTheme"
 
 function AppLayout() {
   const { toggleTheme, theme } = useTheme()
+  const [sidebarOpen, setSidebarOpen] = useState(false)
 
   return (
     <div className="min-h-screen flex bg-gray-100 dark:bg-darkBg">
@@ -51,9 +53,15 @@ function AppLayout() {
 
         {/* Header */}
         <header className="h-16 bg-white dark:bg-darkSurface border-b border-gray-200 dark:border-gray-700 flex items-center justify-between px-6">
-          <h1 className="text-lg font-semibold text-gray-800 dark:text-gray-100">
+          <h1 className="text-xl font-semibold tracking-tight text-gray-800 dark:text-gray-100">
             Security Platform
           </h1>
+          <button
+            onClick={() => setSidebarOpen(!sidebarOpen)}
+            className="md:hidden mr-4"
+            >
+            ☰
+          </button>
 
           <button
             onClick={toggleTheme}
@@ -64,8 +72,10 @@ function AppLayout() {
         </header>
 
         {/* Page Content */}
-        <main className="flex-1 p-6 bg-gray-100 dark:bg-darkBg text-gray-900 dark:text-gray-100">
+        <main className="flex-1 px-8 py-6 bg-gray-100 dark:bg-darkBg text-gray-900 dark:text-gray-100">
+          <div className="animate-fadeIn">
           <Outlet />
+          </div>
         </main>
 
       </div>
